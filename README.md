@@ -93,10 +93,10 @@ Os arquivos de documentação, modelagem, design e banco de dados do TCC estão 
 
 ```text
 Vybe/
-├── database/        #  Scripts SQL (tabelas, enums, políticas de RLS) e modelos de dados
+├── database/    # Scripts SQL (tabelas, enums, políticas de RLS) e modelos de dados
 ├── design/      # Protótipos, diagramas, identidade visual e capturas de tela
-├── docs/      # Documentação do TCC (questionário, fichamento, relatórios, etc.)
-└── src/    # Arquivos do site
+├── docs/        # Documentação do TCC (questionário, fichamento, relatórios, etc.)
+└── src/         # Arquivos do site
 ```
 
 - **`/database`** — Contém os scripts SQL de estruturação do banco de dados no Supabase (criação de `ENUM`s, tabelas, chaves estrangeiras e políticas de segurança *Row Level Security — RLS*), além dos modelos de dados utilizados para replicar o ambiente.
@@ -105,15 +105,14 @@ Vybe/
 - **`/src`** — Código-fonte completo da plataforma web **Vybe**, reunindo a programação (telas, componentes, rotas e integração com o Supabase), estilização, recursos visuais (`assets`) e arquivos de configuração do projeto.
 
 ---
+
 ## Como Executar o Projeto (Passo a Passo)
 
 ### Pré-requisitos
 
-[Node.js](https://nodejs.org/) instalado (`v18+` recomendado)
-
-[Git](https://git-scm.com/) instalado
-
-Uma conta e projeto configurados no [Supabase](https://supabase.com/)
+- [Node.js](https://nodejs.org/) instalado (`v18+` recomendado)
+- [Git](https://git-scm.com/) instalado
+- Uma conta e projeto configurados no [Supabase](https://supabase.com/)
 
 ### 1. Clone o repositório
 
@@ -128,23 +127,30 @@ cd Vybe/src
 npm install
 ```
 
-### 3. Configure as variáveis de ambiente
+### 3. Configure o Banco de Dados no Supabase
 
-Renomeie o arquivo `.env.exemple` na raiz do projeto para `.env` (removendo somente o `.exemple`) e insira as credenciais do seu projeto Supabase:
+No painel do seu projeto no [Supabase](https://supabase.com/), acesse **SQL Editor** > **New query** e execute os scripts da pasta `/database` **exatamente nesta ordem**:
+
+1. **`database/table.sql`** — Copie o conteúdo do arquivo, cole no SQL Editor e clique em **Run** para criar os tipos (`ENUM`), tabelas e chaves estrangeiras.
+2. **`database/policy.sql`** — Em seguida, abra uma nova query, cole o conteúdo deste arquivo e clique em **Run** para ativar o *Row Level Security (RLS)* e aplicar as políticas de acesso.
+
+### 4. Configure as variáveis de ambiente
+
+Dentro da pasta `src/`, renomeie o arquivo `.env.exemple` para `.env` (removendo somente o `.exemple`) e insira as credenciais do seu projeto Supabase (disponíveis em **Project Settings > API**):
 
 ```env
 EXPO_PUBLIC_SUPABASE_URL=[URL_DO_SUPABASE_PUBLICA]
 EXPO_PUBLIC_SUPABASE_ANON_KEY=[ANON_KEY_DO_SUPABASE]
 ```
 
-### 4. Execute o servidor de desenvolvimento
+### 5. Execute o servidor de desenvolvimento
 
 ```bash
 npx expo start -w
-
 ```
 
-### 5. Acesse no navegador
+### 6. Acesse no navegador
+
 Abra o endereço exibido no terminal (geralmente `http://localhost:8081`).
 
 ---
@@ -157,19 +163,14 @@ CHAVE, Arthur Costa; SANTOS, Filipe Gomes dos; COIMBRA, João Miguel de Campos. 
 
 ---
 
-
-
 ## Contato e Documentação
 
 Em caso de dúvidas sobre o projeto, entre em contato com a equipe:
 
-**Arthur Costa Chave:** arthur.chave@aluno.cps.sp.gov.br
-
-**Filipe Gomes dos Santos:** gomeslipeff8888@gmail.com
-
-**João Miguel de Campos Coimbra:** joao.coimbra2@aluno.cps.sp.gov.br
-
+- **Arthur Costa Chave:** arthur.chave@aluno.cps.sp.gov.br
+- **Filipe Gomes dos Santos:** gomeslipeff8888@gmail.com
+- **João Miguel de Campos Coimbra:** joao.coimbra2@aluno.cps.sp.gov.br
 
 Para acessar o trabalho escrito do projeto no Repositório Institucional do Conhecimento do Centro Paula Souza:
 
-**RIC-CPS:** https://ric.cps.sp.gov.br/
+- **RIC-CPS:** https://ric.cps.sp.gov.br/
