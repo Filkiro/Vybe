@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/logo.png" alt="Logotipo Vybe" width="240" />
+  <img src="src/assets/logoAzul.png" alt="Logotipo Vybe" width="240" />
 </p>
 
 <h1 align="center">Vybe — Plataforma Digital para Músicos Independentes</h1>
